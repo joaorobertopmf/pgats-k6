@@ -1,0 +1,18 @@
+### BASELINE (API ociosa, 1 req isolada)
+GET /products?page=1&limit=20     HTTP 200  tempo=0.057985s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /search/products?q=notebook   HTTP 200  tempo=0.055156s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+POST /cart/items + POST /orders   HTTP 201  tempo=0.054872s  body={"id":96,"userId":8,"items":[{"productId":10,"name":"Running Shoes 1","quantity":1,"unitPrice":386.77}],"total":386.77,"
+
+### SOB CARGA (modelo aberto ~40 iter/s = ~120 req/s) - requests manuais concorrentes ao k6
+GET /products?page=1&limit=20     HTTP 200  tempo=2.508722s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /products?page=1&limit=20     HTTP 200  tempo=0.806163s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /products?page=1&limit=20     HTTP 200  tempo=0.812284s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /search/products?q=notebook   HTTP 200  tempo=2.009698s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /search/products?q=notebook   HTTP 200  tempo=2.011487s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+GET /search/products?q=notebook   HTTP 200  tempo=2.006685s  body={"items":[{"id":1,"name":"Notebook Pro 15 1","description":"Produto de qualidade da categoria Electronics","categoryId":
+POST /orders                      HTTP 503  tempo=0.055884s  body={"error":"Falha temporária ao processar a solicitação"}
+POST /orders                      HTTP 503  tempo=0.061641s  body={"error":"Falha temporária ao processar a solicitação"}
+POST /orders                      HTTP 503  tempo=0.052341s  body={"error":"Falha temporária ao processar a solicitação"}
+POST /orders                      HTTP 503  tempo=0.054440s  body={"error":"Falha temporária ao processar a solicitação"}
+POST /orders                      HTTP 503  tempo=0.054272s  body={"error":"Falha temporária ao processar a solicitação"}
+POST /orders                      HTTP 503  tempo=0.054194s  body={"error":"Falha temporária ao processar a solicitação"}

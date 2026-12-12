@@ -1,0 +1,60 @@
+$ k6 run main.js   (K6_WEB_DASHBOARD=true, K6_WEB_DASHBOARD_EXPORT=reports/dashboard.html)
+
+     ✓ login: status 200
+     ✓ login: devolve token
+     ✓ products: status 200
+     ✓ products: lista não vazia
+     ✓ search: status 200
+     ✓ product detail: status 200
+     ✓ product detail: id confere
+     ✓ cart add: status 201
+     ✗ order create: status 201
+      ↳  69% — ✓ 95 / ✗ 41
+     ✗ order create: status PENDING
+      ↳  69% — ✓ 95 / ✗ 41
+     ✓ orders list: status 200
+     ✓ product create: status 201
+     ✓ register: status 201
+
+     api_server_errors_5xx............: 41     0.128066/s
+   ✗ checkout_success_rate............: 69.85% ✓ 95       ✗ 41   
+   ✓ checks...........................: 99.50% ✓ 16566    ✗ 82   
+     data_received....................: 20 MB  63 kB/s
+     data_sent........................: 1.4 MB 4.3 kB/s
+     dropped_iterations...............: 35     0.109324/s
+     http_req_blocked.................: avg=7.63µs   min=0s       med=0s       p(90)=0s       p(95)=0s       max=6.01ms  
+     http_req_connecting..............: avg=5.55µs   min=0s       med=0s       p(90)=0s       p(95)=0s       max=1.21ms  
+   ✗ http_req_duration................: avg=666.74ms min=0s       med=201.11ms p(90)=2s       p(95)=2s       max=2.01s   
+     ✓ { endpoint:auth_login }........: avg=4.89ms   min=517.4µs  med=2.49ms   p(90)=15.85ms  p(95)=16.04ms  max=18.71ms 
+     ✓ { endpoint:auth_register }.....: avg=15.87ms  min=15.18ms  med=15.54ms  p(90)=16.48ms  p(95)=16.62ms  max=19.96ms 
+     ✓ { endpoint:cart_add }..........: avg=1.51ms   min=502.6µs  med=1.45ms   p(90)=1.73ms   p(95)=2ms      max=14.95ms 
+     ✓ { endpoint:orders_create }.....: avg=55.91ms  min=51.42ms  med=55.19ms  p(90)=60.04ms  p(95)=64.62ms  max=67.16ms 
+     ✓ { endpoint:orders_list }.......: avg=55.64ms  min=50.32ms  med=55.67ms  p(90)=59.2ms   p(95)=60.13ms  max=66.29ms 
+     ✓ { endpoint:products_create }...: avg=1.71ms   min=1.36ms   med=1.59ms   p(90)=2.34ms   p(95)=2.5ms    max=2.54ms  
+     ✓ { endpoint:products_detail }...: avg=458.94µs min=0s       med=504.9µs  p(90)=913.6µs  p(95)=1.17ms   max=7.07ms  
+     ✗ { endpoint:products_list }.....: avg=638.21ms min=49.98ms  med=800.41ms p(90)=805.72ms p(95)=808.38ms max=817.51ms
+     ✗ { endpoint:search_products }...: avg=1.51s    min=49.75ms  med=2s       p(90)=2.01s    p(95)=2.01s    max=2.01s   
+       { expected_response:true }.....: avg=669.22ms min=0s       med=201.43ms p(90)=2s       p(95)=2s       max=2.01s   
+   ✓ http_req_failed..................: 0.40%  ✓ 41       ✗ 10075
+     ✓ { endpoint:auth_login }........: 0.00%  ✓ 0        ✗ 136  
+     ✓ { endpoint:auth_register }.....: 0.00%  ✓ 0        ✗ 24   
+     ✓ { endpoint:cart_add }..........: 0.00%  ✓ 0        ✗ 279  
+     ✗ { endpoint:orders_create }.....: 30.14% ✓ 41       ✗ 95   
+     ✓ { endpoint:orders_list }.......: 0.00%  ✓ 0        ✗ 132  
+     ✓ { endpoint:products_create }...: 0.00%  ✓ 0        ✗ 14   
+     ✓ { endpoint:products_detail }...: 0.00%  ✓ 0        ✗ 3131 
+     ✓ { endpoint:products_list }.....: 0.00%  ✓ 0        ✗ 3131 
+     ✓ { endpoint:search_products }...: 0.00%  ✓ 0        ✗ 3131 
+     http_req_receiving...............: avg=379.73µs min=0s       med=0s       p(90)=1.19ms   p(95)=1.59ms   max=2.79ms  
+     http_req_sending.................: avg=3.6µs    min=0s       med=0s       p(90)=0s       p(95)=0s       max=3.06ms  
+     http_req_tls_handshaking.........: avg=0s       min=0s       med=0s       p(90)=0s       p(95)=0s       max=0s      
+     http_req_waiting.................: avg=666.35ms min=0s       med=200.83ms p(90)=2s       p(95)=2s       max=2.01s   
+     http_reqs........................: 10116  31.59784/s
+     iteration_duration...............: avg=2.81s    min=103.43ms med=2.8s     p(90)=2.81s    p(95)=2.82s    max=21.82s  
+     iterations.......................: 3122   9.751726/s
+   ✓ order_creation_duration..........: avg=55.91ms  min=51.42ms  med=55.19ms  p(90)=60.04ms  p(95)=64.62ms  max=67.16ms 
+     orders_created...................: 95     0.296737/s
+     products_created.................: 14     0.04373/s
+     users_registered.................: 24     0.074965/s
+     vus..............................: 0      min=0      max=85 
+     vus_max..........................: 85     min=50     max=85 time="2026-12-12T12:24:06-03:00" level=error msg="thresholds on metrics 'checkout_success_rate, http_req_duration, http_req_duration{endpoint:products_list}, http_req_duration{endpoint:search_products}, http_req_failed{endpoint:orders_create}' have been crossed"

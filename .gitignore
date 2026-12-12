@@ -1,0 +1,4 @@
+node_modules/
+api-ref/
+k6/reports/*.json
+*.log
